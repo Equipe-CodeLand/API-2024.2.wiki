@@ -64,6 +64,21 @@
       <td>Notificações para visualizar um alerta em caso dele ser acionado.</td>
       <td>Baixa</td>
     </tr>
+    <tr>
+      <td>18</td>
+      <td>Banco de Dados.</td>
+      <td>Alta</td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>Login.</td>
+      <td>Média</td>
+    </tr>
+    <tr>
+      <td>22</td>
+      <td>Tabbar.</td>
+      <td>Alta</td>
+    </tr>
   </tbody>
 </table>
 
@@ -108,5 +123,21 @@
       <td>Testes de integração</td>
       <td>Baixa</td>
     </tr>
+    <tr>
+      <td>19</td>
+      <td>Padrões visuais nas páginas</td>
+      <td>Baixa</td>
+    </tr>
+    <tr>
+      <td>20</td>
+      <td>Base para o inicio do desenvolvimento do código.</td>
+      <td>Baixa</td>
+    </tr>
+    <tr>
+      <td>23</td>
+      <td>Arquitetura em Blocos.</td>
+      <td>Alta</td>
+    </tr>
+
   </tbody>
 </table>
