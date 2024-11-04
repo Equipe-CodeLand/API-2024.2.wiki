@@ -1,0 +1,112 @@
+# Requisitos funcionais
+
+<table>
+  <thead>
+    <tr>
+      <th>Requisito ID</th>
+      <th>Requisito</th>
+      <th>Prioridade</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>CRUD das estações.</td>
+      <td>Alta</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>CRUD dos parâmetros.</td>
+      <td>Alta</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>CRUD dos alertas.</td>
+      <td>Alta</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>CRUD dos usuários.</td>
+      <td>Alta</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Montagem de uma estação meteorológica.</td>
+      <td>Alta</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Desenvolvimento de um datalogger para uma estação meteorológica.</td>
+      <td>Alta</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Recepção dos dados das estações meteorológicas.</td>
+      <td>Alta</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>Dashboards para visualização dos parâmetros meteorológicos.</td>
+      <td>Média</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>Geração de alertas.</td>
+      <td>Média</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>Tutorial para os alunos do significado de cada parâmetro meteorológico.</td>
+      <td>Baixa</td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>Notificações para visualizar um alerta em caso dele ser acionado.</td>
+      <td>Baixa</td>
+    </tr>
+  </tbody>
+</table>
+
+# Requisitos não funcionais
+
+<table>
+  <thead>
+    <tr>
+      <th>Requisito ID</th>
+      <th>Requisito</th>
+      <th>Prioridade</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>11</td>
+      <td>Prezar pelo UX dos dashboards</td>
+      <td>Média</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>Documentações de rotas das APIs</td>
+      <td>Alta</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>Pipeline de IC</td>
+      <td>Alta</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>Deploy automático</td>
+      <td>Alta</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>Instigar nos alunos de ensino médio o gosto pelo estudo através da aprendizagem baseada em problemas</td>
+      <td>Baixa</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>Testes de integração</td>
+      <td>Baixa</td>
+    </tr>
+  </tbody>
+</table>
