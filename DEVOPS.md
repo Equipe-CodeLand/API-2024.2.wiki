@@ -16,7 +16,7 @@ Para o requisito número 4, o commit ficaria:
 git commit -m "✨ feat: Funcao de criacao de usuario - R:4"
 ```
 
-## Benefícios
+<h2>Benefícios</h2>
 
 - **Visibilidade:** Facilita o monitoramento do status e do progresso dos requisitos.
 - **Controle de Mudanças:** Permite identificar rapidamente o impacto de alterações.
@@ -24,12 +24,10 @@ git commit -m "✨ feat: Funcao de criacao de usuario - R:4"
 
 Esse processo assegura que todos os requisitos estejam claros, rastreáveis e alinhados ao longo do desenvolvimento, promovendo um histórico organizado e fácil de auditar.
 
-> 🔗 Links gerais
+> 🔗 Links das Tarefas
 > <ul>
-> <li>Repositório do Back-End: <a href="https://github.com/Equipe-CodeLand/API-2024.2-Back-End">acesse aqui!</a></li>
-> <li>Repositório do Front-End: <a href="https://github.com/Equipe-CodeLand/API-2024.2-Front-End">acesse aqui!</a></li>
-> <li>Entrega do Back-End: <a href="https://github.com/Equipe-CodeLand/API-2024.2-Back-End/releases/tag/v2.0.0">acesse aqui!</a></li>
-> <li>Entrega do Front-End: <a href="https://github.com/Equipe-CodeLand/API-2024.2-Front-End/releases/tag/v2.0.0">acesse aqui!</a></li>
+> <li>Tarefas: <a href="https://github.com/Equipe-CodeLand/API-2024.2-Back-End">acesse aqui!</a></li>
+> <li>Lista de requisitos: <a href="https://github.com/Equipe-CodeLand/API-2024.2-Front-End">acesse aqui!</a></li>
 > </ul>
   
 <br>
