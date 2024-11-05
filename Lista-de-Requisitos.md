@@ -79,6 +79,11 @@
       <td>Tabbar.</td>
       <td>Alta</td>
     </tr>
+    <tr>
+      <td>26</td>
+      <td>Notificações.</td>
+      <td>Média</td>
+    </tr>
   </tbody>
 </table>
 
