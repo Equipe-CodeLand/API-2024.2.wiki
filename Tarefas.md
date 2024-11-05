@@ -111,67 +111,67 @@
   </thead>
   <tbody>
     <tr>
-      <td>1</td>
+      <td>24</td>
       <td>21</td>
       <td>Eu, como usuário administrador, quero que sejam implementadas verificações de integridade de dados para assegurar que não existam registros duplicados e todos os registros estejam consistentes, reduzindo a probabilidade de falhas e facilitando o gerenciamento de usuários.</td>
       <td>13</td>
     </tr>
     <tr>
-      <td>2</td>
+      <td>18</td>
       <td>11</td>
       <td>Eu, como usuário, quero que os dados estejam hospedados em um servidor de banco de dados online para facilitar o armazenamento, gerenciamento e manipulação dos dados do sistema.</td>
       <td>3</td>
     </tr>
     <tr>
-      <td>1</td>
+      <td>21</td>
       <td>54</td>
       <td>Eu, como usuário, quero fazer login com o meu perfil (administrador ou visualizador), para que eu tenha acesso somente às páginas e funcionalidades que correspondem ao meu nível de acesso.</td>
       <td>8</td>
     </tr>
     <tr>
-      <td>1</td>
+      <td>17</td>
       <td>67</td>
       <td>Eu, como usuário, quero ver as notificações atualizadas vindas do banco de dados para que possa acompanhar as mudanças e atualizações em tempo real.</td>
       <td>5</td>
     </tr>
     <tr>
-      <td>1</td>
+      <td>19</td>
       <td>68</td>
       <td>Eu, como usuário, quero que todos os dropdowns tenham o mesmo estilo e aparência, para que a interface seja consistente e fácil de usar.</td>
       <td>8</td>
     </tr>
     <tr>
-      <td>1</td>
+      <td>18</td>
       <td>70</td>
       <td>Eu, como desenvolvedor, quero reestruturar o código relacionado à exibição de dados e atualização de informações em diferentes bancos de dados, para que o código fique mais organizado, eficiente e fácil de manter.</td>
       <td>8</td>
     </tr>
     <tr>
-      <td>1</td>
+      <td>24</td>
       <td>75</td>
       <td>Eu, como usuário, quero que o formulário de cadastro esteja funcionando corretamente para assegurar que todos os campos obrigatórios estejam validados e os dados sejam salvos no banco de dados com precisão.</td>
       <td>3</td>
     </tr>
     <tr>
-      <td>1</td>
+      <td>18</td>
       <td>74</td>
       <td>Eu, como desenvolvedor, quero receber os dados em formato JSON, garantindo assim que todos os dados enviados pelo backend para o frontend estejam em um formato compatível e fácil de manipular.</td>
       <td>13</td>
     </tr>
     <tr>
-      <td>5</td>
+      <td>8</td>
       <td>72</td>
       <td>Eu, como desenvolvedor, quero pegar os dados dos parâmetros de cada estação e poder adicionar esses parâmetros ao Dashboard de acordo com suas especificações.</td>
       <td>5</td>
     </tr>
     <tr>
-      <td>5</td>
+      <td>8</td>
       <td>73</td>
       <td>Eu, como desenvolvedor, quero ter a possibilidade de editar as informações exibidas no Dashboard, para que possa revisar e ajustar os dados conforme necessário.</td>
       <td>5</td>
     </tr>
     <tr>
-      <td>-</td>
+      <td>25</td>
       <td>78</td>
       <td>Eu, como desenvolvedor, quero ajustar o front-end para que funcione com as alterações no backend e remover o uso do npm, para simplificar o processo de desenvolvimento e evitar dependências desnecessárias.</td>
       <td>8</td>
