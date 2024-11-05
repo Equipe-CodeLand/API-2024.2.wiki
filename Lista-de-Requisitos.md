@@ -76,7 +76,7 @@
     </tr>
     <tr>
       <td>22</td>
-      <td>Tabbar.</td>
+      <td>Sidebar.</td>
       <td>Alta</td>
     </tr>
     <tr>
