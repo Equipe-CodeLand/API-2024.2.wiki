@@ -26,7 +26,7 @@ Esse processo assegura que todos os requisitos estejam claros, rastreáveis e al
 
 > 🔗 Links das Tarefas
 > <ul>
-> <li>Tarefas: <a href="https://github.com/Equipe-CodeLand/API-2024.2-Back-End">acesse aqui!</a></li>
+> <li>Tarefas: <a href="https://github.com/Equipe-CodeLand/API-2024.2/wiki/Tarefas">acesse aqui!</a></li>
 > <li>Lista de requisitos: <a href="https://github.com/Equipe-CodeLand/API-2024.2/wiki/Lista de Requisitos">acesse aqui!</a></li>
 > </ul>
   
