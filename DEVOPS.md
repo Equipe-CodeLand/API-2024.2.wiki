@@ -31,3 +31,84 @@ Esse processo assegura que todos os requisitos estejam claros, rastreáveis e al
 > </ul>
   
 <br>
+
+# Processo de Criação de Tarefas
+
+As tarefas são criadas a partir de requisitos previamente identificados. Cada tarefa deve conter:
+
+- **Nome**: Descreve claramente o que a tarefa se propõe a realizar.
+- **Objetivo**: Define o propósito da tarefa, detalhando o que deve ser alcançado.
+- **Critério de Aceitação**: Especifica as condições que a tarefa precisa cumprir para ser considerada completa e validada.
+
+### Identificação das Tarefas
+
+Para manter um vínculo entre as tarefas e seus requisitos, cada tarefa recebe uma referência ao requisito correspondente no seu nome. Esse padrão é seguido utilizando o formato `R:N`, onde `N` representa o número do requisito associado.
+
+### Estimativa de Esforço
+
+A estimativa de esforço para cada tarefa é determinada usando a técnica do **Planning Poker**. A equipe define os pontos de complexidade e tempo necessários para a conclusão de cada tarefa, de acordo com a tabela de pesos abaixo:
+
+<table>
+  <thead>
+    <tr>
+      <th>Peso</th>
+      <th>Dias</th>
+      <th>Horas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>30min</td>
+      <td>5min</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>1h</td>
+      <td>15min</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>1</td>
+      <td>2h</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>2</td>
+      <td>4h</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>5</td>
+      <td>10h</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>10</td>
+      <td>20h</td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>15</td>
+      <td>30h</td>
+    </tr>
+    <tr>
+      <td>34</td>
+      <td>20</td>
+      <td>40h</td>
+    </tr>
+    <tr>
+      <td>55</td>
+      <td>21</td>
+      <td>42h</td>
+    </tr>
+    <tr>
+      <td>89</td>
+      <td>Quase impossível</td>
+      <td>Quase impossível</td>
+    </tr>
+  </tbody>
+</table>
+
+Essa abordagem permite que a equipe mantenha uma visão clara do esforço necessário para cada tarefa e facilita o planejamento e acompanhamento do progresso do projeto.
+
