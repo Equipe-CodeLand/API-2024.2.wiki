@@ -138,6 +138,16 @@
       <td>Arquitetura em Blocos.</td>
       <td>Alta</td>
     </tr>
+    <tr>
+      <td>24</td>
+      <td>Integridade dos dados.</td>
+      <td>Alta</td>
+    </tr>
+    <tr>
+      <td>25</td>
+      <td>Reestruturação do código.</td>
+      <td>Alta</td>
+    </tr>
 
   </tbody>
 </table>
