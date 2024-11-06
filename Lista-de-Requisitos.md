@@ -86,8 +86,8 @@
     </tr>
     <tr>
       <td>27</td>
-      <td>Baixa.</td>
-      <td>Filtros</td>
+      <td>Filtros.</td>
+      <td>Baixa</td>
     </tr>
   </tbody>
 </table>
