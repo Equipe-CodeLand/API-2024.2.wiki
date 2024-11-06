@@ -84,6 +84,11 @@
       <td>Notificações.</td>
       <td>Média</td>
     </tr>
+    <tr>
+      <td>27</td>
+      <td>Baixa.</td>
+      <td>Filtros</td>
+    </tr>
   </tbody>
 </table>
 
