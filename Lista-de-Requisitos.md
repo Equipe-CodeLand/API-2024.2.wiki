@@ -89,6 +89,11 @@
       <td>Filtros.</td>
       <td>Baixa</td>
     </tr>
+    <tr>
+      <td>28</td>
+      <td>Restrição de usuário.</td>
+      <td>Alta</td>
+    </tr>
   </tbody>
 </table>
 
