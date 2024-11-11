@@ -178,3 +178,61 @@
     </tr>
   </tbody>
 </table>
+
+# Backlog - Sprint 3
+
+<table>
+  <thead>
+    <tr>
+      <th>Requisito ID</th>
+      <th>Tarefa ID</th>
+      <th>Descrição da Tarefa</th>
+      <th>Planning Poker</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>14</td>
+      <td>20</td>
+      <td>eu como usuario desenvolvedor, quero fazer o deploy automático do projeto, pegando o front, back e  banco atualizados (os que estão na develop), logo quando uma alteração for feita nesses repositórios na branch definida, é pro deploy funcionar</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>80</td>
+      <td>eu como desenvolvedor, quero desenvolver um datalogger funcional com o arduino, que envie dados para a estação desejada.</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>92</td>
+      <td>Criar documentação de rotas usando o swagger, listando todas as rotas de get, put, delete e update.</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>29</td>
+      <td>93</td>
+      <td>Implementar um sistema ou método para documentar e acompanhar a ligação entre os requisitos e suas implementações. Verificar se cada funcionalidade implementada está alinhada com os requisitos e garantir a rastreabilidade bidirecional (para frente e para trás). Usar ferramentas adequadas para manter registros claros de requisitos e suas respectivas implementações.</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>94</td>
+      <td>Implementar um workflow de testes de integração que conecte e valide a comunicação entre o front-end e o back-end. Configurar a automação dos testes, definir os cenários de teste, documentar os resultados e corrigir eventuais falhas que possam surgir durante a integração.</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>95</td>
+      <td>criar uma pipeline de CI que verifique se as dependências foram instaladas, execute o lint para análise de código e builde o projeto, de forma que seja garantida a qualidade do código e a construção do projeto de maneira automatizada.</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>96</td>
+      <td>Implementar práticas de DevOps para gerenciar o banco de dados, garantindo automação, versionamento e integração contínua. O objetivo é criar um fluxo que permita o controle eficiente de alterações no banco de dados, assegurando que todas as mudanças sejam rastreadas e aplicadas de forma consistente em diferentes ambientes (desenvolvimento, teste e produção).</td>
+      <td>8</td>
+    </tr>
+  </tbody>
+</table>
+
