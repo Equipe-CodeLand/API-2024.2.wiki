@@ -163,6 +163,10 @@
       <td>Reestruturação do código.</td>
       <td>Alta</td>
     </tr>
-
+    <tr>
+      <td>29</td>
+      <td>Rastrabilidade de Requisito.</td>
+      <td>Alta</td>
+    </tr>
   </tbody>
 </table>
