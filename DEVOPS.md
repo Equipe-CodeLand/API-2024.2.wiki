@@ -218,8 +218,8 @@ jobs:
  
       - name: Build e Push da Imagem Docker
         run: |
-docker build -t velipefieira/frontend:latest -f Dockerfile .
-        	docker push velipefieira/frontend:latest
+          docker build -t velipefieira/frontend:latest -f Dockerfile .
+          docker push velipefieira/frontend:latest
 
   deploy:
     runs-on: ubuntu-latest
