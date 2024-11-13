@@ -1,10 +1,64 @@
 <br id="inicio">
 
-<h1 align="center">DEVOPS</h1>
+<h1 align="center">DevOps</h1>
 
 <span id="sobre">
 
-### :bookmark_tabs: Rastreabilidade de requisitos:
+# :bookmark_tabs: Integração Contínua:
+
+Integração Contínua (CI) é uma prática de desenvolvimento de software onde múltiplos desenvolvedores integram suas alterações de código em um repositório compartilhado com frequência, geralmente várias vezes ao dia. O objetivo principal da CI é detectar erros rapidamente e melhorar a qualidade do software, permitindo que a equipe entregue software funcional e atualizado em intervalos mais curtos.
+
+## **Objetivo da CI no Projeto**
+
+O processo de Integração Contínua (CI) para o projeto de estação meteorológica tem como objetivo assegurar que todas as atualizações de código na branch “develop” sejam automaticamente verificadas quanto à qualidade, consistência e integridade. Para isso, utilizamos o GitHub Actions para configurar uma pipeline que realiza etapas essenciais, incluindo **instalação de dependências**, **verificação de padrões de código (linting)** e **geração de build do sistema**.
+
+## **Etapas do Processo de CI**
+
+O processo de CI é ativado a cada novo commit e pull request realizado na branch “develop”, e inclui as seguintes etapas:
+
+- **Instalação de Dependências**:  Automatizamos a instalação das bibliotecas e ferramentas necessárias.
+- **Linting**: Realizamos uma verificação de aderência aos padrões de codificação.
+- **Build**: Compilamos o projeto para garantir que a geração do build ocorra sem problemas.
+
+
+## **Pipeline de CI com GitHub Actions**
+```yaml
+name: CI
+
+on:
+  push:
+    branches:
+      - develop
+  pull_request:
+    branches:
+      - develop
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: npm install
+      - name: Lint code
+        run: npm run lint
+      - name: Build project
+        run: npm run build
+```
+
+## **Fluxo de Desenvolvimento**
+
+O desenvolvimento é organizado com uma estratégia onde a branch “main” representa o código final e estável, enquanto a “develop” é o ambiente principal de desenvolvimento e integração. Cada nova funcionalidade ou correção é desenvolvida em branches específicas, que são revisadas e integradas na “develop”. Com isso, garantimos que a “main” se mantenha sempre funcional e estável.
+
+<br>
+
+# :bookmark_tabs: Rastreabilidade de requisitos:
 <p>
 A rastreabilidade de requisitos permite monitorar cada requisito ao longo do ciclo de desenvolvimento, ligando-os diretamente às atividades de implementação e validação. No nosso projeto, cada requisito é identificado por um nome e um ID único. Para garantir rastreabilidade, todo commit deve seguir o padrão - R: N, onde R representa "Requisito" e N é o número do requisito. 
 </p>
@@ -16,7 +70,7 @@ Para o requisito número 4, o commit ficaria:
 git commit -m "✨ feat: Funcao de criacao de usuario - R:4"
 ```
 
-<h2>Benefícios</h2>
+## Benefícios
 
 - **Visibilidade:** Facilita o monitoramento do status e do progresso dos requisitos.
 - **Controle de Mudanças:** Permite identificar rapidamente o impacto de alterações.
@@ -32,7 +86,7 @@ Esse processo assegura que todos os requisitos estejam claros, rastreáveis e al
   
 <br>
 
-# Processo de Criação de Tarefas
+## Processo de Criação de Tarefas
 
 As tarefas são criadas a partir de requisitos previamente identificados. Cada tarefa deve conter:
 
@@ -40,11 +94,11 @@ As tarefas são criadas a partir de requisitos previamente identificados. Cada t
 - **Objetivo**: Define o propósito da tarefa, detalhando o que deve ser alcançado.
 - **Critério de Aceitação**: Especifica as condições que a tarefa precisa cumprir para ser considerada completa e validada.
 
-### Identificação das Tarefas
+## Identificação das Tarefas
 
 Para manter um vínculo entre as tarefas e seus requisitos, cada tarefa recebe uma referência ao requisito correspondente no seu nome. Esse padrão é seguido utilizando o formato `R:N`, onde `N` representa o número do requisito associado.
 
-### Estimativa de Esforço
+## Estimativa de Esforço
 
 A estimativa de esforço para cada tarefa é determinada usando a técnica do **Planning Poker**. A equipe define os pontos de complexidade e tempo necessários para a conclusão de cada tarefa, de acordo com a tabela de pesos abaixo:
 
@@ -112,3 +166,140 @@ A estimativa de esforço para cada tarefa é determinada usando a técnica do **
 
 Essa abordagem permite que a equipe mantenha uma visão clara do esforço necessário para cada tarefa e facilita o planejamento e acompanhamento do progresso do projeto.
 
+<br>
+
+# :bookmark_tabs: **Deploy Automático:**
+
+O deploy automático permite o sistema ser constantemente atualizado em um ambiente de produção, sem intervenção manual, através de uma série de etapas que automatizam o deploy desta nova versão. Essa abordagem garante que as atualizações sejam aplicadas com rapidez e consistência, reduzindo o tempo de entrega e o risco de erros manuais.
+
+## **Resumo do Processo**
+
+A cada nova versão estável da branch ‘develop’, o front-end e back-end criam uma nova imagem Docker do repositório/serviço e enviam para o Docker Hub. Após a atualização da imagem, uma instância EC2 da AWS será responsável por baixar a nova imagem e atualizar os containers.
+
+## **Etapas do Processo**
+
+O processo se inicia a cada commit na branch **develop**.
+- **Checkout do Código**: Obter a versão mais recente do código.
+- **Instalar Dependências**: Instalar pacotes npm.
+- **Build da Aplicação**: Compilar o código e rodar testes.
+- **Build da Imagem Docker**: Criar uma imagem Docker com o código.
+- **Push da Imagem**: Push da imagem para Docker Hub.
+- **Deploy Automático**: Deploy automático na EC2.
+
+
+## **Pipeline de Deploy**
+
+### Front-End
+
+```yaml
+name: CI/CD - Front-end
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do Código
+        uses: actions/checkout@v2
+
+      - name: Instalar Dependências
+        run: npm install
+
+      - name: Build da Aplicação
+        run: npm run build
+
+     - name: Login no Docker Hub
+        run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u velipefieira--password-stdin    
+ 
+      - name: Build e Push da Imagem Docker
+        run: |
+docker build -t velipefieira/frontend:latest -f Dockerfile .
+        	docker push velipefieira/frontend:latest
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Deploy na instância EC2
+        uses: appleboy/ssh-action@v0.1.6
+        with:
+          host: ${{ secrets.IP_FRONT }}
+          username: ubuntu
+          key: ${{ secrets.KEY_FRONT }}
+          script: |
+            sudo docker pull velipefieira/frontend:latest
+            sudo docker stop frontend || true
+            sudo docker rm frontend || true
+            sudo docker run -d --name frontend -p 80:80 velipefieira/frontend:latest
+```
+### Back-End
+
+```yaml
+name: CI/CD - Back-end
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do Código
+        uses: actions/checkout@v2
+
+      - name: Login no Docker Hub
+        run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u usuarioDockerHub --password-stdin    
+
+      - name: Build e Push da Imagem Docker do serviço do sistema
+        run: |
+          docker build -t velipefieira/sistema:latest -f Dockerfile .
+          docker push velipefieira/sistema:latest
+
+      - name: Build e Push da Imagem Docker do serviço para recepção de dados
+        run: |
+          docker build -t velipefieira/recepcao:latest -f Dockerfile .
+          docker push velipefieira/recepcao:latest
+
+  deploy_sistema:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Deploy do Sistema na instância EC2 (Servidor 1)
+        uses: appleboy/ssh-action@v0.1.6
+        with:
+          host: ${{ secrets.IP_SISTEMA }}
+          username: ubuntu
+          key: ${{ secrets.KEY_SISTEMA }}
+          script: |
+            sudo docker pull velipefieira/sistema:latest
+            sudo docker stop sistema || true
+            sudo docker rm sistema || true
+            sudo docker run -d --name sistema -p 5000:5000 velipefieira/sistema:latest
+
+  deploy_recepcao:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Deploy do Serviço de Recepção na instância EC2 (Servidor 2)
+        uses: appleboy/ssh-action@v0.1.6
+        with:
+          host: ${{ secrets.IP_RECEPCAO }}
+          username: ubuntu
+          key: ${{ secrets.KEY_RECEPCAO }}
+          script: |
+            sudo docker pull velipefieira/recepcao:latest
+            sudo docker stop recepcao || true
+            sudo docker rm recepcao || true
+            sudo docker run -d --name recepcao -p 5001:5001 velipefieira/recepcao:latest
+```
