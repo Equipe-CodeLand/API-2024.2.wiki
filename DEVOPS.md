@@ -14,7 +14,7 @@ O processo de Integração Contínua (CI) para o projeto de estação meteoroló
 
 ## **Etapas do Processo de CI**
 
-O processo de CI é ativado a cada novo commit e pull request realizado na branch “develop”, e inclui as seguintes etapas:
+O processo de CI é ativado a cada novo commit e pull request realizado na branch “develop” (nos repositórios Front-End e Back-End), e inclui as seguintes etapas:
 
 - **Instalação de Dependências**:  Automatizamos a instalação das bibliotecas e ferramentas necessárias.
 - **Linting**: Realizamos uma verificação de aderência aos padrões de codificação.
