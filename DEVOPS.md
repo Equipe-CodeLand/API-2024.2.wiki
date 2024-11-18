@@ -20,7 +20,6 @@ O processo de CI é ativado a cada novo commit e pull request realizado na branc
 - **Linting**: Realizamos uma verificação de aderência aos padrões de codificação.
 - **Build**: Compilamos o projeto para garantir que a geração do build ocorra sem problemas.
 
-
 ## **Pipeline de CI com GitHub Actions**
 ```yaml
 name: CI
@@ -54,7 +53,30 @@ jobs:
 
 ## **Fluxo de Desenvolvimento**
 
-O desenvolvimento é organizado com uma estratégia onde a branch “main” representa o código final e estável, enquanto a “develop” é o ambiente principal de desenvolvimento e integração. Cada nova funcionalidade ou correção é desenvolvida em branches específicas, que são revisadas e integradas na “develop”. Com isso, garantimos que a “main” se mantenha sempre funcional e estável.
+O fluxo de desenvolvimento é organizado em uma estratégia de branches para garantir um processo eficiente e seguro:
+
+- **Branch “main”**: Representa a versão estável do código, pronta para ser usada em produção.
+- **Branch “develop”**: Serve como o ambiente principal de desenvolvimento onde as novas funcionalidades e correções são integradas.
+- **Branches de Features**: Criadas a partir da “develop” para implementar novas funcionalidades ou corrigir bugs. Após a conclusão, um pull request é feito para mesclar na “develop”.
+
+### **Passos do Fluxo de Desenvolvimento**
+1. Criação de uma branch de feature a partir da “develop”.
+2. Implementação e testes locais da funcionalidade.
+3. Criação de um pull request para a branch “develop”.
+4. Execução da pipeline de CI no GitHub Actions.
+5. Revisão de código por outros membros da equipe.
+6. Mesclagem do código após a aprovação e sucesso no processo de CI.
+
+## **Significado e Resolução de Erros no Processo de CI**
+
+- **Erro na Instalação de Dependências**: Indica problemas com pacotes ou versões conflitantes.
+  - **Solução**: Revisar o `package.json` e garantir que as versões sejam compatíveis. Verificar logs detalhados e tentar reinstalar as dependências.
+
+- **Erro de Linting**: Aponta problemas de formatação ou violações das regras de codificação.
+  - **Solução**: Corrigir o código seguindo os padrões estabelecidos pelo linter (ex.: ESLint) e reexecutar a pipeline.
+
+- **Erro na Build**: Indica que o projeto não pôde ser compilado devido a problemas de código ou configuração.
+  - **Solução**: Analisar os logs para identificar a causa, verificar dependências e ajustar os arquivos de configuração se necessário.
 
 <br>
 
