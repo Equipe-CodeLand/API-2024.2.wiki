@@ -73,7 +73,7 @@ O fluxo de desenvolvimento é organizado em uma estratégia de branches para gar
   - **Solução**: Revisar o `package.json` e garantir que as versões sejam compatíveis. Verificar logs detalhados e tentar reinstalar as dependências.
 
 - **Erro de Linting**: Aponta problemas de formatação ou violações das regras de codificação.
-  - **Solução**: Corrigir o código seguindo os padrões estabelecidos pelo linter (ex.: ESLint) e reexecutar a pipeline.
+  - **Solução**: Corrigir o código seguindo os padrões estabelecidos pelo linter (ESLint) e reexecutar a pipeline.
 
 - **Erro na Build**: Indica que o projeto não pôde ser compilado devido a problemas de código ou configuração.
   - **Solução**: Analisar os logs para identificar a causa, verificar dependências e ajustar os arquivos de configuração se necessário.
