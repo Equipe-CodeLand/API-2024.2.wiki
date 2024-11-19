@@ -60,12 +60,14 @@ O fluxo de desenvolvimento é organizado em uma estratégia de branches para gar
 - **Branches de Features**: Criadas a partir da “develop” para implementar novas funcionalidades ou corrigir bugs. Após a conclusão, um pull request é feito para mesclar na “develop”.
 
 ### **Passos do Fluxo de Desenvolvimento**
-1. Criação de uma branch de feature a partir da “develop”.
-2. Implementação e testes locais da funcionalidade.
-3. Criação de um pull request para a branch “develop”.
-4. Execução da pipeline de CI no GitHub Actions.
-5. Revisão de código por outros membros da equipe.
-6. Mesclagem do código após a aprovação e sucesso no processo de CI.
+1. Atribuição de uma tarefa presente no Jira.
+2. Criação de uma branch de feature a partir da “develop” para realizar a tarefa.
+3. Implementação e testes locais da funcionalidade.
+4. Commits padronizados de acordo com a documentação de Padrão de Commit e Rastreamento de Requisitos.
+4. Criação de um pull request para a branch “develop”.
+5. Execução da pipeline de CI no GitHub Actions.
+6. Revisão de código por outros membros da equipe.
+7. Mesclagem do código com a branch “main” após a aprovação e sucesso no processo de CI.
 
 ## **Significado e Resolução de Erros no Processo de CI**
 
