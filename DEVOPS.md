@@ -328,7 +328,7 @@ jobs:
             sudo docker run -d --name recepcao -p 5001:5001 velipefieira/recepcao:latest
 ```
 
-# :bookmark_tabs: Testes Unitários
+# :bookmark_tabs: Testes Integração
 
 No projeto, o sistema envolve a coleta de dados por uma estação embarcada (utilizando Python), processamento no backend e exibição no frontend em React TypeScript. Para garantir a confiabilidade e integração entre as partes do sistema, implementamos um conjunto de testes unitários e testes de integração, executados automaticamente através de uma pipeline CI/CD configurada no GitHub Actions.
 
