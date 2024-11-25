@@ -71,6 +71,8 @@ O fluxo de desenvolvimento é organizado em uma estratégia de branches para gar
 
 ## **Significado e Resolução de Erros no Processo de CI**
 
+Após cada commit, o desenvolvedor deve aguardar o término das pipelines e caso ocorram erros na pipeline de CI, seguir as instruções abaixo:
+
 - **Erro na Instalação de Dependências**: Indica problemas com pacotes ou versões conflitantes.
   - **Solução**: Revisar o `package.json` e garantir que as versões sejam compatíveis. Verificar logs detalhados e tentar reinstalar as dependências.
 
