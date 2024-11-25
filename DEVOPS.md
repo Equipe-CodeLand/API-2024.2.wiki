@@ -329,3 +329,5 @@ jobs:
             sudo docker rm recepcao || true
             sudo docker run -d --name recepcao -p 5001:5001 velipefieira/recepcao:latest
 ```
+# :bookmark_tabs: **Testes:**
+Para acessar à wiki de testes com toda a documentação relacionada aos mesmo dentro do projeto <a href="https://github.com/Equipe-CodeLand/API-2024.2/wiki/DEVOPS-%E2%80%90-Testes">acesse aqui!</a>
