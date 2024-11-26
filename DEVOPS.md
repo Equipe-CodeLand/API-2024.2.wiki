@@ -337,7 +337,7 @@ Para acessar à wiki de testes com toda a documentação relacionada aos mesmo d
 Este documento descreve o processo de versionamento e gerenciamento de backups do banco de dados utilizando Google Cloud e Firebase CLI. Ele cobre desde a configuração inicial até a execução de comandos específicos para backup e restauração.
 Os backups são armazenados na Google Cloud dentro de um bucket específico para eles, onde só poderão ser gerenciados e restaurados utilizando as rotas de backup definidas no backend e utilizando a instância local do banco de dados, através do Firebase CLI. 
 
-## **Passos do Processo**
+## **Etapas do Processo**
 
 O primeiro passo é iniciar a instancia local do Firebase CLI, utilizando o comando:
 ```
