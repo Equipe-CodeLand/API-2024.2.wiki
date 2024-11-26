@@ -65,9 +65,10 @@ O fluxo de desenvolvimento é organizado em uma estratégia de branches para gar
 3. Implementação e testes locais da funcionalidade.
 4. Commits padronizados de acordo com a documentação de Padrão de Commit e Rastreamento de Requisitos.
 4. Criação de um pull request para a branch “develop”.
-5. Execução da pipeline de CI no GitHub Actions.
+5. Execução de pipelines no GitHub Actions.
 6. Revisão de código por outros membros da equipe.
 7. Mesclagem do código com a branch “main” após a aprovação e sucesso no processo de CI.
+8. Execução do deploy automático após a mesclagem com a branch “main”.
 
 ## **Significado e Resolução de Erros no Processo de CI**
 
