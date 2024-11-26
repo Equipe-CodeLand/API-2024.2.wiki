@@ -331,3 +331,66 @@ jobs:
 ```
 # :bookmark_tabs: **Testes:**
 Para acessar à wiki de testes com toda a documentação relacionada aos mesmo dentro do projeto <a href="https://github.com/Equipe-CodeLand/API-2024.2/wiki/DEVOPS-%E2%80%90-Testes">acesse aqui!</a>
+
+# :bookmark_tabs: **Banco de Dados:**
+
+Este documento descreve o processo de versionamento e gerenciamento de backups do banco de dados utilizando Google Cloud e Firebase CLI. Ele cobre desde a configuração inicial até a execução de comandos específicos para backup e restauração.
+Os backups são armazenados na Google Cloud dentro de um bucket específico para eles, onde só poderão ser gerenciados e restaurados utilizando as rotas de backup definidas no backend e utilizando a instância local do banco de dados, através do Firebase CLI. 
+
+## **Passos do Processo**
+
+O primeiro passo é iniciar a instancia local do Firebase CLI, utilizando o comando:
+```
+firebase emulators:start
+```
+Após a inicialização da instância local do banco, ele estará rodando na porta http://127.0.0.1:4000/. 
+
+Com a instância local inicializada, podemos gerenciar os backups pelas rotas definidas no backend, seguindo a ordem "listar, baixar e restaurar"
+
+### Listar Backup
+Primeiro listamos os backups para que ele seja escolhido manualmente, através do endpoint:
+```
+GET backup/listar-backups
+```
+Exemplo de resposta esperada:
+```
+[
+  "backups/exemplo_backup.json",
+]
+```
+
+### Baixar Backup
+Após a listagem, o backup precisa ser baixado antes de ser restaurado, para isso é preciso passar o nome do backup escolhido no Body e utilizar o endpoint:
+```
+POST backup/baixar-backups
+Content-Type: application/json
+```
+
+Body:
+```
+{
+  "backupFileName": "exemplo_backup.json"
+}
+```
+O arquivo será baixado dentro da pasta de backups no backend.
+
+### Restaurar backup
+Após o backup ser baixado, ele já pode ser restaurado na instância local. É preciso colocar o nome do backup que foi baixado no Body e utilizar o endpoint:
+```
+POST backup/restore-backups
+Content-Type: application/json
+```
+
+Body:
+```
+{
+  "backupFileName": "exemplo_backup.json"
+}
+```
+Resposta:
+```
+{
+  "message": "Backup restaurado com sucesso a partir do arquivo exemplo_backup.json!"
+}
+```
+Após a restauração do backup, a instância local já está pronta para ser utilizada.
