@@ -2,7 +2,7 @@
 
 No projeto, o sistema envolve a coleta de dados por uma estação embarcada (utilizando Python), processamento no backend e exibição no frontend em React TypeScript. Para garantir a confiabilidade e integração entre as partes do sistema, implementamos um conjunto de testes unitários e de integração, executados automaticamente através de uma pipeline CI/CD configurada no GitHub Actions.
 
-## 1. Quem cria os testes e quando?
+## Quem cria os testes e quando?
 
 ### Abordagem TDD (Test-Driven Development)
 - Os testes são criados **antes do desenvolvimento da funcionalidade**.
@@ -11,11 +11,11 @@ No projeto, o sistema envolve a coleta de dados por uma estação embarcada (uti
 ### Responsável por criar os testes
 - Um desenvolvedor dedicado ou alguém mais experiente em testes (como um QA Engineer) é encarregado dessa tarefa.
 
-## 2. É necessário concluir a tarefa antes de criar o teste?
+## É necessário concluir a tarefa antes de criar o teste?
 - **Não.** No TDD, os testes são criados antes da implementação.
 - Isso permite validar que a funcionalidade foi implementada corretamente assim que os testes passam.
 
-## 3. Motivação para criar testes de integração
+## Motivação para criar testes de integração
 - **Garantir confiabilidade**: Valida que diferentes partes do sistema funcionam corretamente juntas.
 - **Evitar falhas críticas**: Identifica problemas que não seriam detectados por testes unitários isolados.
 - **Facilitar manutenção**: Permite confiança ao realizar alterações ou refatorações.
@@ -42,7 +42,7 @@ Para cada commit realizado na branch develop, o GitHub Actions realiza os testes
 
 ## Relatório dos Testes
 
-- Após cada commit na develop, Pull Request e merge, o GitHub Actions gera um relatório dos testes executados, disponível na interface do **GitHub Actions** do repositório.
+- Após cada commit na develop e a cada Pull Request, o GitHub Actions gera um relatório dos testes executados, disponível na interface do **GitHub Actions** do repositório.
 - Os desenvolvedores também podem visualizar o status de execução dos testes diretamente na página do repositório no GitHub.
 
 ---
