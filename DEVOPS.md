@@ -349,11 +349,11 @@ Com a instância local inicializada, podemos gerenciar os backups pelas rotas de
 
 ### Listar Backup
 Primeiro listamos os backups para que ele seja escolhido manualmente, através do endpoint:
-```
+```yaml
 GET backup/listar-backups
 ```
 Exemplo de resposta esperada:
-```
+```yaml
 [
   "backups/exemplo_backup.json",
 ]
@@ -361,13 +361,13 @@ Exemplo de resposta esperada:
 
 ### Baixar Backup
 Após a listagem, o backup precisa ser baixado antes de ser restaurado, para isso é preciso passar o nome do backup escolhido no Body e utilizar o endpoint:
-```
+```yaml
 POST backup/baixar-backups
 Content-Type: application/json
 ```
 
 Body:
-```
+```yaml
 {
   "backupFileName": "exemplo_backup.json"
 }
@@ -376,19 +376,19 @@ O arquivo será baixado dentro da pasta de backups no backend.
 
 ### Restaurar backup
 Após o backup ser baixado, ele já pode ser restaurado na instância local. É preciso colocar o nome do backup que foi baixado no Body e utilizar o endpoint:
-```
+```yaml
 POST backup/restore-backups
 Content-Type: application/json
 ```
 
 Body:
-```
+```yaml
 {
   "backupFileName": "exemplo_backup.json"
 }
 ```
 Resposta:
-```
+```yaml
 {
   "message": "Backup restaurado com sucesso a partir do arquivo exemplo_backup.json!"
 }
