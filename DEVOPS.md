@@ -83,6 +83,12 @@ Após cada commit, o desenvolvedor deve aguardar o término das pipelines e caso
 - **Erro na Build**: Indica que o projeto não pôde ser compilado devido a problemas de código ou configuração.
   - **Solução**: Analisar os logs para identificar a causa, verificar dependências e ajustar os arquivos de configuração se necessário.
 
+## **Comunicação entre a Equipe**
+
+Optamos pelo **WhatsApp** como nossa ferramenta de comunicação principal devido à sua simplicidade e praticidade. Ele permite uma **comunicação rápida e eficiente** entre todos os membros da equipe, facilitando a **troca de informações e a resolução de dúvidas em tempo real**. Além disso, a maioria de nós já utiliza o WhatsApp no dia a dia, o que torna a **adaptação ainda mais fácil**.
+
+Para garantir que todas as informações importantes estejam acessíveis a todos, criamos uma **descrição detalhada** do grupo com **links para nossa documentação** DevOps, **padrões de commit**, **exemplos de rotas** e **outras diretrizes**. Dessa forma, os membros da equipe podem consultar essas informações a qualquer momento, sem precisar procurar por elas em diferentes locais.
+
 <br>
 
 # :bookmark_tabs: Rastreabilidade de requisitos:
