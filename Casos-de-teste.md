@@ -1,5 +1,3 @@
-# Casos de teste
-
 ## Testes de Integração (Alerta) - Back-End
 
 Este arquivo contém testes de integração para as rotas e funcionalidades relacionadas ao **AlertaController** que interage com o Firebase Firestore. Os testes verificam a criação e recuperação de **estações**, **parâmetros** e **alertas**. Este teste foi selecionado devido ao fato de que a base do projeto depende das estações e parâmetros e o alerta precisa da relação entre eles para poder existir, logo um teste de integração no alerta garantiria a verificação se o parametro e a estação estão conseguindo ser integrados.
