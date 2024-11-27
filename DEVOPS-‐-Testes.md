@@ -198,3 +198,139 @@ Este teste tem como objetivo verificar se a página **Alertas** consegue ter seu
 Este teste verifica a renderização básica da página **Alertas**, assegurando que a interface esteja carregada corretamente com o título e sidebar visíveis. O teste usa `@testing-library/react` para renderização e interações com a UI, garantindo que a página se comporte conforme esperado.
 
 
+# :bookmark_tabs: Testes de Qualidade
+
+## Objetivo
+
+Garantir a qualidade do código através de análises automatizadas realizadas pelo SonarCloud, utilizando métricas como cobertura de testes, duplicação de código, bugs, vulnerabilidades e code smells. O objetivo é assegurar que o código atenda a padrões de qualidade previamente estabelecidos e que seja confiável para produção.
+Utilizando o conceito da integração e entrega contínua, o teste de qualidade com o SonarCloud pode ser incorporado em pipelines, que vão ser executadas automaticamente após algum "gatilho" específico, que pode ser um commit ou pull request em alguma branch específica (como a develop) por exemplo, e com isso, através do relatório gerado no SonarCloud, é possível receber uma análise da qualidade do código, que pode ajudar a encontrar problemas no seu estágio inicial, fazendo com que a equipe possa arrumar o erro, e talvez evitar algo que, após um tempo, poderia virar um problema muito maior.
+
+## Funcionamento
+
+A integração com o SonarCloud é realizada através de um workflow no GitHub Actions, que executa a análise estática do código após cada commit ou pull request nas branches configuradas.
+
+### Quem configura o SonarCloud e quando?
+
+A configuração inicial do SonarCloud é feita pelo desenvolvedor ou DevOps da equipe. A análise é executada automaticamente em momentos-chave do desenvolvimento:
+
+- A cada commit ou pull request em branches monitoradas.
+- Após o merge em branches principais, como develop ou main.
+
+### Responsável pela análise
+
+Todos os desenvolvedores são responsáveis por garantir que seu código atenda aos critérios de qualidade definidos pelo Quality Gate do SonarCloud. Caso a análise falhe, o desenvolvedor que realizou a última alteração é responsável por corrigir os problemas apontados.
+
+## Fluxo de análise
+
+1. Commit/Pull Request:
+   - A análise é disparada automaticamente ao realizar um commit ou abrir um pull request nas branches configuradas.
+2. Execução no GitHub Actions:
+   - O pipeline realiza as seguintes etapas:
+     - Faz o checkout do repositório.
+     - Instala as dependências.
+     - Executa a análise do código com o SonarScanner.
+     - Envia os resultados para o SonarCloud.
+3. SonarCloud
+   - Processa os dados enviados e aplica as regras do Quality Gate.
+   - Retorna o status da análise ao GitHub Actions.
+4. Resultados
+   - Passou no Quality Gate: O pipeline continua sem erros.
+   - Falhou no Quality Gate: O pipeline é interrompido, indicando que há problemas no código que precisam ser resolvidos.
+
+## Motivação para o uso do SonarCloud
+   - Garantir qualidade: Identifica problemas no código antes de entrar em produção.
+   - Evitar débito técnico: Ajuda a manter o código limpo e sustentável.
+   - Segurança: Detecta vulnerabilidades que podem ser exploradas.
+   - Colaboração: Promove boas práticas de desenvolvimento em equipe.
+
+## Critérios do Quality Gate
+   - O Quality Gate é um conjunto de critérios ou requisitos definidos para avaliar a qualidade do código em uma análise automatizada, como a feita pelo SonarCloud. O código precisa passar pela análise dele para garantir que atende a padrões mínimos antes de ser considerado pronto para produção.
+
+   - Esses critérios têm como objetivo identificar potenciais problemas no código, como falhas de segurança, código redundante, baixa cobertura de testes, e complexidade excessiva. Se o código não atender a um ou mais desses critérios, ele "falha" no Quality Gate, o que impede que o código seja integrado ou liberado para produção.
+
+   - O Quality Gate é configurado com uma combinação de métricas que avaliam diferentes aspectos do código, como:
+
+     - Cobertura de Testes: Verifica a porcentagem de código que é coberto por testes automatizados. Um valor baixo pode indicar que o código não está suficientemente testado, o que aumenta o risco de bugs e falhas no futuro.
+
+     - Code Smells: Refere-se a trechos de código que podem não ser errados, mas são considerados subótimos ou difíceis de manter. Isso pode incluir código repetido, nomes de variáveis pouco claros, ou estruturações que podem ser melhoradas.
+
+     - Vulnerabilidades: Analisa o código em busca de falhas de segurança que podem ser exploradas por atacantes, como injeções de SQL, falhas de autenticação, ou vazamento de dados sensíveis.
+
+     - Complexidade: Mede o quão difícil é entender ou modificar o código. Códigos muito complexos podem ser mais difíceis de manter, testar e depurar.
+
+   - Portanto, o Quality Gate ajuda a manter a qualidade do código, garantindo que ele esteja alinhado com as melhores práticas de desenvolvimento e seguro para ser usado em produção.
+
+## Ações em caso no código não passar pelo Quality Gate
+  1. Identificar o problema:
+     - Acesse o relatório detalhado no SonarCloud para revisar as métricas e identificar os pontos que falharam.
+  2. Responsável pela correção:
+     - O desenvolvedor que realizou o último commit ou pull request deve corrigir os problemas.
+  3. Reanálise:
+     - Após corrigir o código, um novo commit ou push será analisado automaticamente pelo SonarCloud para ver se os problemas foram solucionados e se o código passou pelo Quality Gate.
+
+## Pipeline de Análise no Github Actions
+
+### Front-End:
+
+```yaml
+name: SonarCloud Scan // Nome do arquivo
+
+on:
+  push:
+    branches:
+      - testes-sonar
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - testes-sonar
+
+jobs:
+  sonarcloud:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Install Java 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run SonarCloud Scan
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          npx sonar-scanner -Dsonar.projectKey=Equipe-CodeLand_API-2024.2-Front-End -Dsonar.organization=equipe-codeland -Dsonar.host.url=https://sonarcloud.io
+          
+      - name: Check Quality Gate
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          STATUS=$(curl -s -u $SONAR_TOKEN: "https://sonarcloud.io/api/qualitygates/project_status?projectKey=Equipe-CodeLand_API-2024.2-Front-End" | jq -r '.projectStatus.status')
+          echo "Quality Gate Status: $STATUS"
+          if [ "$STATUS" != "OK" ]; then
+            echo "Quality Gate failed!"
+            exit 1
+          fi
+
+```
+O código acima define o workflow chamado "SonarCloud Scan", que é acionado sempre que ocorre um push ou pull request na branch especificada. Após ser acionado, o workflow realiza as seguintes etapas: primeiro, ele acessa o código-fonte, configura o ambiente Node.js e prepara o ambiente Java 17, necessário para a execução do SonarScanner. Em seguida, instala as dependências necessárias do projeto. Após essa configuração inicial, o comando npx sonar-scanner executa a análise do código, identificando o projeto através do projectKey no SonarCloud. Finalmente, o workflow verifica o Quality Gate, que avalia a qualidade do código com base nos critérios estabelecidos. Se o código passar no Quality Gate, o status será "OK". Caso contrário, o workflow indicará que ocorreu uma falha.
+
+## Resultados do SonarCloud
+  1. Relatórios detalhados:
+    - Os relatórios ficam disponíveis na interface do SonarCloud, exibindo métricas como bugs, vulnerabilidades, duplicação de código e cobertura de testes.
+  2. Histórico de análises:
+    - Todos os commits analisados ficam registrados, permitindo acompanhar a evolução da qualidade do código ao longo do tempo.
+
+## Considerações finais
+
+Os testes com o SonarCloud garantem que o código seja analisado continuamente e que qualquer problema seja identificado e corrigido antes de ser enviado para produção. Esse processo melhora a qualidade do software, reduz riscos e facilita a manutenção do sistema no longo prazo.
