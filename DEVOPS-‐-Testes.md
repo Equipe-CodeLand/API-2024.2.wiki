@@ -261,10 +261,8 @@ O código acima define o workflow chamado "SonarCloud Scan", que é acionado sem
 
 ## Resultados do SonarCloud
   1. Relatórios detalhados:
-
     - Os relatórios ficam disponíveis na interface do SonarCloud, exibindo métricas como bugs, vulnerabilidades, duplicação de código e cobertura de testes.
   2. Histórico de análises:
-
     - Todos os commits analisados ficam registrados, permitindo acompanhar a evolução da qualidade do código ao longo do tempo.
 
 ## Considerações finais
