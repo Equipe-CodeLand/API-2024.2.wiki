@@ -193,6 +193,15 @@ Todos os desenvolvedores são responsáveis por garantir que seu código atenda 
   3. Reanálise:
      - Após corrigir o código, um novo commit ou push será analisado automaticamente pelo SonarCloud para ver se os problemas foram solucionados e se o código passou pelo Quality Gate.
 
+## Métricas de Qualidade 
+
+### Métrica para ver a taxa de erros por entrega
+- A métrica mede o número médio de erros detectados em relação ao total de entregas realizadas, no caso, o total de sprints. Isso ajuda a identificar a qualidade do trabalho entregue e a eficiência dos processos de desenvolvimento e testes.
+- A fórmula que mede essa métrica é: Total de erros detectados / Total de Sprints finalizadas
+- Essa métrica ajuda para avaliar a qualidade das entregas, e tirar uma média para ver se é necessário reforçar os testes para a entrega.
+- Nesse caso, através do SonarCloud, é possível ver quantos problemas foram achados no projeto. Após a entrega da Sprint, podemos pegar o total de erros encontrados na análise do Sonar, e utiliza-lo para fazer esse cálculo conforme o número da Sprint. Após o cálculo da métrica, o grupo precisa analisar o resultado, e ver quais ações devem ser tomadas, se é preciso melhorar a cobertura de testes ou não, se é preciso criar um processo de revisão do código antes de colocá-lo na branch develop, ou algo assim. 
+- Um exemplo do uso dessa métrica é: Se estamos na Sprint 4, e o SonarCloud, após rodar, detectou 10 erros no código, é preciso fazer o cálculo de 10/3, que quer dizer que tem aproximadamente uma taxa de 3 erros por entrega. É preciso também, ver a seriedade dos erros, algo que o SonarCloud também mede, mostrando se é uma issue com impacto pequeno, médio ou grande na manutenção do código. Após essa análise, cabe ao grupo conversar após a final da sprint, e ver que ação será tomada
+
 ## Pipeline de Análise no Github Actions
 
 ### Front-End:
