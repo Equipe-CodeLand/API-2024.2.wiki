@@ -225,12 +225,12 @@ O processo se inicia a cada commit na branch **develop**.
 ### Front-End
 
 ```yaml
-name: CI/CD - Front-end
+name: Deploy - Front-end
 
 on:
   push:
     branches:
-      - develop
+      - main
 
 jobs:
   build:
@@ -274,12 +274,12 @@ jobs:
 ### Back-End
 
 ```yaml
-name: CI/CD - Back-end
+name: Deploy - Back-end
 
 on:
   push:
     branches:
-      - develop
+      - main
 
 jobs:
   build:
@@ -290,7 +290,7 @@ jobs:
         uses: actions/checkout@v2
 
       - name: Login no Docker Hub
-        run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u usuarioDockerHub --password-stdin    
+        run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u velipefieira--password-stdin    
 
       - name: Build e Push da Imagem Docker do serviço do sistema
         run: |
