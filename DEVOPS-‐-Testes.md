@@ -224,6 +224,25 @@ Todos os desenvolvedores são responsáveis por garantir que seu código atenda 
 - Nesse caso, através do SonarCloud, é possível ver quantos problemas foram achados no projeto. Após a entrega da Sprint, podemos pegar o total de erros encontrados na análise do Sonar, e utiliza-lo para fazer esse cálculo conforme o número da Sprint. Após o cálculo da métrica, o grupo precisa analisar o resultado, e ver quais ações devem ser tomadas, se é preciso melhorar a cobertura de testes ou não, se é preciso criar um processo de revisão do código antes de colocá-lo na branch develop, ou algo assim. 
 - Um exemplo do uso dessa métrica é: Se estamos na Sprint 4, e o SonarCloud, após rodar, detectou 10 erros no código, é preciso fazer o cálculo de 10/3, que quer dizer que tem aproximadamente uma taxa de 3 erros por entrega. É preciso também, ver a seriedade dos erros, algo que o SonarCloud também mede, mostrando se é uma issue com impacto pequeno, médio ou grande na manutenção do código. Após essa análise, cabe ao grupo conversar após a final da sprint, e ver que ação será tomada
 
+### Métrica para ver o tempo médio da equipe para resolução de problemas
+
+- A métrica mede a eficiência da equipe de desenvolvimento ao corrigir problemas identificados no código. Ele é calculado como o tempo estimado médio necessário para resolver cada problema, considerando os problemas resolvidos em um período específico (como uma sprint de 3 semanas).
+- A fórmula que mede essa métrica é: Soma dos tempos estimados para resolução da issue / Número total de issues resolvidas.
+- O tempo estimado para resolução da issue é retirado da própria plataforma do Sonar, que mostra na issue a estimativa de esforço para resolver o problema, como é possível ver abaixo:  
+
+<img src="https://github.com/user-attachments/assets/eeec5fe8-1985-4c60-ba48-57ce4c6bc496" alt="Exemplo de issue no SonarCloud" width="500px">
+
+- O número de issues resolvidas é retirado após o final da sprint, quando a equipe conversa e vê os relatórios sobre a qualidade dos testes após a finalização da sprint.
+- O objetivo dessa métrica consiste em monitar a eficiência da equipe, pois vê o quão rapidamente a equipe consegue arrumar as issues do código.
+- Um exemplo de uso dessa métrica seria, em uma sprint, foi identificado pelo SonarCloud um total de 10 horas totais estimadas para arrumar as issues, e no final da sprint, 20 issues foram arrumadas, logo, aplicando a fórmula, é possível ver que a equipe, levou em média 30 minutos por issue. E por exemplo, se na sprint passada, a equipe tivesse feito a mesma análise, e visto que tinha demorado na média de 50 minutos por issue, é possível ver que houve uma melhora em relação a essa métrica. 
+
+### Métrica para ver a redução de código duplicado
+- Essa métrica serve para medir o quanto a equipe está sendo eficaz ao reduzir o código duplicado em um projeto. A redução de código duplicado é um indicador de qualidade e manutenção, pois menos duplicações resultam em código mais limpo, modular e reutilizável.
+- A fórmula usada para medir o percentual dessa métrica é: ((Quantia de código duplicado inicialmente - Quantia de código duplicado atualmente) / Quantia de código duplicado inicialmente) x 100
+- A informação sobre a quantidade de código duplicado no sistema é provida a partir da análise do SonarCloud.
+- O objetivo dessa métrica é focar na melhoria do código, mantendo um código com menos duplicações, mais limpo e mais fácil de fazer a manutenção.
+- Um exemplo de uso dessa métrica seria, pegar o valor que mostra na parte de código duplicado do SonarCloud no início da sprint (por exemplo, o valor mostrado era 10%), e no fim da sprint pegar o valor novamente (por exemplo, o valor mostrado é 5%), com isso, é possível aplicar a fórmula: ((10-5)/10) x 100, que dá o valor de de 50, ou seja, houve uma melhora de 50% em relação a redução do código duplicado no projeto. 
+ 
 ## Pipeline de Análise no Github Actions
 
 ### Front-End:
