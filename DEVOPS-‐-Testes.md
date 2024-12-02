@@ -253,7 +253,7 @@ Todos os desenvolvedores são responsáveis por garantir que seu código atenda 
 - Essa métrica mede a proporção de problemas graves (alta severidade) em relação ao total de problemas detectados no código, ajudando a equipe a priorizar os esforços de correção com base no impacto na qualidade e segurança do software.
 - A fórmula para calcular essa métrica é: Issues com alta severidade / Total de issues x 100
 - No SonarQube/SonarCloud, a severidade dos problemas é atribuída automaticamente durante a análise do código, com categorias como Blocker, Critical, Major, Minor, e Info. Problemas graves normalmente estão nas categorias Blocker e Critical.
-- Um exemplo prático dessa métrica é,  em uma análise de código, foram detectados 100 problemas, sendo 8 classificados como Blocker e 10 como Critical, totalizando 18 problemas graves. Aplicando a fórmula: 18/120 x 100, é possível ver que 15% das issues são categorizadas como graves.
+- Um exemplo prático dessa métrica é,  em uma análise de código, foram detectados 120 problemas, sendo 8 classificados como Blocker e 10 como Critical, totalizando 18 problemas graves. Aplicando a fórmula: 18/120 x 100, é possível ver que 15% das issues são categorizadas como graves.
 - Essa métrica é útil para ver a saúde do projeto, ou seja, ver se o projeto possue muitos problemas graves ou não, e também para ver a evolução do código conforme as sprint, para fazer comparações para ver se o código melhorou ou não.
 
 ## Pipeline de Análise no Github Actions
