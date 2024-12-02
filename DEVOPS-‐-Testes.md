@@ -241,8 +241,21 @@ Todos os desenvolvedores são responsáveis por garantir que seu código atenda 
 - A fórmula usada para medir o percentual dessa métrica é: ((Quantia de código duplicado inicialmente - Quantia de código duplicado atualmente) / Quantia de código duplicado inicialmente) x 100
 - A informação sobre a quantidade de código duplicado no sistema é provida a partir da análise do SonarCloud.
 - O objetivo dessa métrica é focar na melhoria do código, mantendo um código com menos duplicações, mais limpo e mais fácil de fazer a manutenção.
-- Um exemplo de uso dessa métrica seria, pegar o valor que mostra na parte de código duplicado do SonarCloud no início da sprint (por exemplo, o valor mostrado era 10%), e no fim da sprint pegar o valor novamente (por exemplo, o valor mostrado é 5%), com isso, é possível aplicar a fórmula: ((10-5)/10) x 100, que dá o valor de de 50, ou seja, houve uma melhora de 50% em relação a redução do código duplicado no projeto. 
- 
+- Um exemplo de uso dessa métrica seria, pegar o valor que mostra na parte de código duplicado do SonarCloud no início da sprint (por exemplo, o valor mostrado era 10%), e no fim da sprint pegar o valor novamente (por exemplo, o valor mostrado é 5%), com isso, é possível aplicar a fórmula: ((10-5)/10) x 100, que dá o valor de de 50, ou seja, houve uma melhora de 50% em relação a redução do código duplicado no projeto.
+
+### Métrica de frequência de falhas no Quality Gate
+- Essa métrica serve para avaliar a consistência da equipe ao cumprir os critérios de qualidade estabelecidos no Quality Gate, ela mede a porcentagem de commits que não atenderam aos padrões de qualidade definidos, como cobertura de testes, complexidade de código, duplicações, e outros critérios configurados no Quality Gate. 
+- A fórmula para calcular essa métrica é: Número de commits com falhas no Quality Gate / Número total de commits do período analisado x 100
+- É possível ver se o commit passou pelo Quality Gate tanto pela própria plataforma do SonarQube, quanto pelo Github, que mostra o sucesso ou não da pipeline. 
+- Um exemplo de uso dessa métrica é, em uma sprint, houveram 80 commits, e dentro desses 80 commits, 40 não passaram pelo Quality Gate, então, aplicando a fórmula: 80/40 x 100, é possível ver que 50% dos commits não passaram pelo teste de qualidade de código. Essa informação é valiosa para a equipe discutir sobre como esses problemas estão surgindo e se está havendo alguma evolução nessa porcentagem.
+
+### Métrica para ver a severidade das issues
+- Essa métrica mede a proporção de problemas graves (alta severidade) em relação ao total de problemas detectados no código, ajudando a equipe a priorizar os esforços de correção com base no impacto na qualidade e segurança do software.
+- A fórmula para calcular essa métrica é: Issues com alta severidade / Total de issues x 100
+- No SonarQube/SonarCloud, a severidade dos problemas é atribuída automaticamente durante a análise do código, com categorias como Blocker, Critical, Major, Minor, e Info. Problemas graves normalmente estão nas categorias Blocker e Critical.
+- Um exemplo prático dessa métrica é,  em uma análise de código, foram detectados 100 problemas, sendo 8 classificados como Blocker e 10 como Critical, totalizando 18 problemas graves. Aplicando a fórmula: 18/120 x 100, é possível ver que 15% das issues são categorizadas como graves.
+- Essa métrica é útil para ver a saúde do projeto, ou seja, ver se o projeto possue muitos problemas graves ou não, e também para ver a evolução do código conforme as sprint, para fazer comparações para ver se o código melhorou ou não.
+
 ## Pipeline de Análise no Github Actions
 
 ### Front-End:
