@@ -217,6 +217,20 @@ Todos os desenvolvedores são responsáveis por garantir que seu código atenda 
 
 ## Métricas de Qualidade 
 
+### Métrica para ver o tempo médio de resolução de tarefas
+- A métrica mede a eficiência da equipe em resolver as tarefas atribuídas dentro de um ciclo de desenvolvimento. Ela avalia quanto tempo, em média, é necessário para que uma tarefa seja iniciada e concluída. 
+- A fórmula para calcular essa métrica é: ∑(Tempo de conclusão - Tempo de início) / Número de tarefas concluídas
+- Essas informações sobre dia em que a tarefa foi iniciada e finalizada é possível encontrar no Jira da equipe.
+- Um exemplo de uso dessa métrica é: se na semana, houveram 7 tarefas, com os seguintes tempos de resolução em dias: 1, 1, 4, 3, 2, 5, 1, o tempo médio seria: (1 + 1 + 4 + 3 + 2 + 5 + 1)/7, que daria aproximadamente 2.42 dias.
+- Essa métrica ajuda a ver a eficiência da equipe, e pode ser usada para ver o progresso da equipe conforme as sprint passaram.
+
+### Métrica para ver a taxa de conclusão de tarefas no prazo
+- A métrica mede a porcentagem de tarefas que foram concluídas dentro do prazo estipulado. Essa métrica ajuda a avaliar a capacidade da equipe de cumprir prazos e gerenciar suas entregas de forma eficiente.
+- Para calcular essa métrica, é preciso pegar o dia que foi iniciada a tarefa, e ver a estimativa de que dia ela deveria ser concluída conforme os dias combinados com a equipe no planejamento da sprint, e ver se essa data está conforme a data em que ela realmente entregou a tarefa. Esses dados podem ser encontrados no Jira, e ali, podemos ver essas informações e tirar dali quantas tarefas foram concluídas e quantas tarefas foram concluídas no prazo.
+- A fórmula para calcular essa métrica é: (Número de tarefas concluídas no prazo / Número de tarefas concluídas no total) x 100
+- Um exemplo de uso dessa métrica é: se a equipe tinha 14 tarefas concluídas na sprint, e delas, 9 foram entregues no prazo, aplicando a fórmula: (9/14) x 100, vemos que aproximadamente 64% das tarefas foram concluídas no prazo. 
+- Essa métrica é importanta para ver como está o gerenciamento de tarefas da equipe, e ver se a equipe está cumprindo com os prazos combinados ou não, também é possível ver se as estimativas feitas pela equipe no planejamento da equipe estão condizentes com as reais condições da tarefa. E com essas informações, podemos comparar as sprints para ver se houve uma evolução ou não.
+
 ### Métrica para ver a taxa de erros por entrega
 - A métrica mede o número médio de erros detectados em relação ao total de entregas realizadas, no caso, o total de sprints. Isso ajuda a identificar a qualidade do trabalho entregue e a eficiência dos processos de desenvolvimento e testes.
 - A fórmula que mede essa métrica é: Total de erros detectados / Total de Sprints finalizadas
