@@ -256,6 +256,12 @@ Todos os desenvolvedores são responsáveis por garantir que seu código atenda 
 - A informação sobre a quantidade de código duplicado no sistema é provida a partir da análise do SonarCloud.
 - O objetivo dessa métrica é focar na melhoria do código, mantendo um código com menos duplicações, mais limpo e mais fácil de fazer a manutenção.
 - Um exemplo de uso dessa métrica seria, pegar o valor que mostra na parte de código duplicado do SonarCloud no início da sprint (por exemplo, o valor mostrado era 10%), e no fim da sprint pegar o valor novamente (por exemplo, o valor mostrado é 5%), com isso, é possível aplicar a fórmula: ((10-5)/10) x 100, que dá o valor de de 50, ou seja, houve uma melhora de 50% em relação a redução do código duplicado no projeto.
+- Em relação a quantia de código duplicado, a responsabilidade é da equipe inteira, e não só de um desenvolvedor específico. É importante que a equipe tenha padrões para estabelecer o que será feito e quanto será feito com código duplicado. Em primeiro lugar, a equipe deve ter regras que digam um limite máximo aceitável para de duplicação no código. Se ultrapassar esse valor, é necessário tomar um plano de ação.
+- Se caso foi achado que tem uma porcentagem de duplicação no código que ultrapasse o limite estabelecido como aceitável, o que deveria ser feito é:
+  - Utilizar o SonarCloud pra ver onde no código está as duplicações;
+  - Ver qual o impacto dessas duplicações, ou seja, ver qual a severidade, se é crítica ou não;
+  - Após identificar qual é o problema, é preciso agora, que a equipe trabalhe em cima disso para resolver o problema, uma das soluções pra isso, seria dividir a tarefa em pequenas refatorações ao longo da Sprint, que seria responsabilidade de toda a equipe;
+   - Conforme as refatorações forem ocorrendo, é preciso medir para ver se realmente está tendo uma melhora ou nãp
 
 ### Métrica de frequência de falhas no Quality Gate
 - Essa métrica serve para avaliar a consistência da equipe ao cumprir os critérios de qualidade estabelecidos no Quality Gate, ela mede a porcentagem de commits que não atenderam aos padrões de qualidade definidos, como cobertura de testes, complexidade de código, duplicações, e outros critérios configurados no Quality Gate. 
