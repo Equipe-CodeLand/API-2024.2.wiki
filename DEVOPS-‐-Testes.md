@@ -249,6 +249,8 @@ Todos os desenvolvedores são responsáveis por garantir que seu código atenda 
 - O número de issues resolvidas é retirado após o final da sprint, quando a equipe conversa e vê os relatórios sobre a qualidade dos testes após a finalização da sprint.
 - O objetivo dessa métrica consiste em monitar a eficiência da equipe, pois vê o quão rapidamente a equipe consegue arrumar as issues do código.
 - Um exemplo de uso dessa métrica seria, em uma sprint, foi identificado pelo SonarCloud um total de 10 horas totais estimadas para arrumar as issues, e no final da sprint, 20 issues foram arrumadas, logo, aplicando a fórmula, é possível ver que a equipe, levou em média 30 minutos por issue. E por exemplo, se na sprint passada, a equipe tivesse feito a mesma análise, e visto que tinha demorado na média de 50 minutos por issue, é possível ver que houve uma melhora em relação a essa métrica. 
+- A complexidade das issues também é algo importante, a equipe deve estabelecer um limite aceitável para ser o tempo médio de resolução as issues em relação a sua complexidade, que é algo possível de encontrar na própria análise do SonarCloud. Uma issue de baixa complexidade não deveria passar de 30 minutos, de média complexidade o limite seria de 1 hora, e as issues categorizadas como "Critical" e "High", seria de 2 horas.
+- Se após utilizar a fórmula da métrica, fosse encontrado que a equipe está passando do limite aceitável de tempo estabelecido, um plano de ação seria tomado. Seria necessário primeiramente, ver se as estimativas de esforço estão de acordo com a realidade, e após isso, é preciso começar a organizar e priorizar quais issues serão resolvidas primeiro, por exemplo, as issues de alta complexidade devem ser prioridade, porém, talvez seja necessário quebrar uma issue em mais issues menores, para melhor manutenção, e melhora no tempo médio de resolução da mesma.
 
 ### Métrica para ver a redução de código duplicado
 - Essa métrica serve para medir o quanto a equipe está sendo eficaz ao reduzir o código duplicado em um projeto. A redução de código duplicado é um indicador de qualidade e manutenção, pois menos duplicações resultam em código mais limpo, modular e reutilizável.
@@ -261,7 +263,7 @@ Todos os desenvolvedores são responsáveis por garantir que seu código atenda 
   - Utilizar o SonarCloud pra ver onde no código está as duplicações;
   - Ver qual o impacto dessas duplicações, ou seja, ver qual a severidade, se é crítica ou não;
   - Após identificar qual é o problema, é preciso agora, que a equipe trabalhe em cima disso para resolver o problema, uma das soluções pra isso, seria dividir a tarefa em pequenas refatorações ao longo da Sprint, que seria responsabilidade de toda a equipe;
-   - Conforme as refatorações forem ocorrendo, é preciso medir para ver se realmente está tendo uma melhora ou nãp
+   - Conforme as refatorações forem ocorrendo, é preciso medir para ver se realmente está tendo uma melhora ou não
 
 ### Métrica de frequência de falhas no Quality Gate
 - Essa métrica serve para avaliar a consistência da equipe ao cumprir os critérios de qualidade estabelecidos no Quality Gate, ela mede a porcentagem de commits que não atenderam aos padrões de qualidade definidos, como cobertura de testes, complexidade de código, duplicações, e outros critérios configurados no Quality Gate. 
