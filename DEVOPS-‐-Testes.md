@@ -217,6 +217,19 @@ Todos os desenvolvedores são responsáveis por garantir que seu código atenda 
 
 ## Métricas de Qualidade 
 
+### Métrica para ver a redução de código duplicado
+- Essa métrica serve para medir o quanto a equipe está sendo eficaz ao reduzir o código duplicado em um projeto. A redução de código duplicado é um indicador de qualidade e manutenção, pois menos duplicações resultam em código mais limpo, modular e reutilizável.
+- A fórmula usada para medir o percentual dessa métrica é: ((Quantia de código duplicado inicialmente - Quantia de código duplicado atualmente) / Quantia de código duplicado inicialmente) x 100
+- A informação sobre a quantidade de código duplicado no sistema é provida a partir da análise do SonarCloud.
+- O objetivo dessa métrica é focar na melhoria do código, mantendo um código com menos duplicações, mais limpo e mais fácil de fazer a manutenção.
+- Um exemplo de uso dessa métrica seria, pegar o valor que mostra na parte de código duplicado do SonarCloud no início da sprint (por exemplo, o valor mostrado era 10%), e no fim da sprint pegar o valor novamente (por exemplo, o valor mostrado é 5%), com isso, é possível aplicar a fórmula: ((10-5)/10) x 100, que dá o valor de de 50, ou seja, houve uma melhora de 50% em relação a redução do código duplicado no projeto.
+- Em relação a quantia de código duplicado, a responsabilidade é da equipe inteira, e não só de um desenvolvedor específico. É importante que a equipe tenha padrões para estabelecer o que será feito e quanto será feito com código duplicado. Em primeiro lugar, a equipe deve ter regras que digam um limite máximo aceitável de duplicação no código. Se ultrapassar esse valor, é necessário tomar um plano de ação.
+- Se caso foi achado que tem uma porcentagem de duplicação no código que ultrapasse o limite estabelecido como aceitável, o que deveria ser feito é:
+  - Utilizar o SonarCloud pra ver onde no código está as duplicações;
+  - Ver qual o impacto dessas duplicações, ou seja, ver qual a severidade, se é crítica ou não;
+  - Após identificar qual é o problema, é preciso agora, que a equipe trabalhe em cima disso para resolver o problema, uma das soluções pra isso, seria dividir a tarefa em pequenas refatorações ao longo da Sprint, que seria responsabilidade de toda a equipe;
+   - Conforme as refatorações forem ocorrendo, é preciso medir para ver se realmente está tendo uma melhora ou não
+
 ### Métrica para ver a taxa de conclusão de tarefas no prazo
 - A métrica mede a porcentagem de tarefas que foram concluídas dentro do prazo estipulado. Essa métrica ajuda a avaliar a capacidade da equipe de cumprir prazos e gerenciar suas entregas de forma eficiente.
 - Para calcular essa métrica, é preciso pegar o dia que foi iniciada a tarefa, e ver a estimativa de que dia ela deveria ser concluída conforme os dias combinados com a equipe no planejamento da sprint, e ver se essa data está conforme a data em que ela realmente entregou a tarefa. Esses dados podem ser encontrados no Jira, e ali, podemos ver essas informações e tirar dali quantas tarefas foram concluídas e quantas tarefas foram concluídas no prazo.
@@ -256,19 +269,6 @@ Todos os desenvolvedores são responsáveis por garantir que seu código atenda 
 - Um exemplo de uso dessa métrica seria, em uma sprint, foi identificado pelo SonarCloud um total de 10 horas totais estimadas para arrumar as issues, e no final da sprint, 20 issues foram arrumadas, logo, aplicando a fórmula, é possível ver que a equipe, levou em média 30 minutos por issue. E por exemplo, se na sprint passada, a equipe tivesse feito a mesma análise, e visto que tinha demorado na média de 50 minutos por issue, é possível ver que houve uma melhora em relação a essa métrica. 
 - A complexidade das issues também é algo importante, a equipe deve estabelecer um limite aceitável para ser o tempo médio de resolução as issues em relação a sua complexidade, que é algo possível de encontrar na própria análise do SonarCloud.
 - Se após utilizar a fórmula da métrica, fosse encontrado que a equipe está passando do limite aceitável de tempo estabelecido, um plano de ação seria tomado. Seria necessário primeiramente, ver se as estimativas de esforço estão de acordo com a realidade, e após isso, é preciso começar a organizar e priorizar quais issues serão resolvidas primeiro, por exemplo, as issues de alta complexidade devem ser prioridade, porém, talvez seja necessário quebrar uma issue em mais issues menores, para melhor manutenção, e melhora no tempo médio de resolução da mesma.
-
-### Métrica para ver a redução de código duplicado
-- Essa métrica serve para medir o quanto a equipe está sendo eficaz ao reduzir o código duplicado em um projeto. A redução de código duplicado é um indicador de qualidade e manutenção, pois menos duplicações resultam em código mais limpo, modular e reutilizável.
-- A fórmula usada para medir o percentual dessa métrica é: ((Quantia de código duplicado inicialmente - Quantia de código duplicado atualmente) / Quantia de código duplicado inicialmente) x 100
-- A informação sobre a quantidade de código duplicado no sistema é provida a partir da análise do SonarCloud.
-- O objetivo dessa métrica é focar na melhoria do código, mantendo um código com menos duplicações, mais limpo e mais fácil de fazer a manutenção.
-- Um exemplo de uso dessa métrica seria, pegar o valor que mostra na parte de código duplicado do SonarCloud no início da sprint (por exemplo, o valor mostrado era 10%), e no fim da sprint pegar o valor novamente (por exemplo, o valor mostrado é 5%), com isso, é possível aplicar a fórmula: ((10-5)/10) x 100, que dá o valor de de 50, ou seja, houve uma melhora de 50% em relação a redução do código duplicado no projeto.
-- Em relação a quantia de código duplicado, a responsabilidade é da equipe inteira, e não só de um desenvolvedor específico. É importante que a equipe tenha padrões para estabelecer o que será feito e quanto será feito com código duplicado. Em primeiro lugar, a equipe deve ter regras que digam um limite máximo aceitável de duplicação no código. Se ultrapassar esse valor, é necessário tomar um plano de ação.
-- Se caso foi achado que tem uma porcentagem de duplicação no código que ultrapasse o limite estabelecido como aceitável, o que deveria ser feito é:
-  - Utilizar o SonarCloud pra ver onde no código está as duplicações;
-  - Ver qual o impacto dessas duplicações, ou seja, ver qual a severidade, se é crítica ou não;
-  - Após identificar qual é o problema, é preciso agora, que a equipe trabalhe em cima disso para resolver o problema, uma das soluções pra isso, seria dividir a tarefa em pequenas refatorações ao longo da Sprint, que seria responsabilidade de toda a equipe;
-   - Conforme as refatorações forem ocorrendo, é preciso medir para ver se realmente está tendo uma melhora ou não
 
 ### Métrica de frequência de falhas no Quality Gate
 - Essa métrica serve para avaliar a consistência da equipe ao cumprir os critérios de qualidade estabelecidos no Quality Gate, ela mede a porcentagem de commits que não atenderam aos padrões de qualidade definidos, como cobertura de testes, complexidade de código, duplicações, e outros critérios configurados no Quality Gate. 
