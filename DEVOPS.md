@@ -203,11 +203,11 @@ Essa abordagem permite que a equipe mantenha uma visão clara do esforço necess
 
 # :bookmark_tabs: **Deploy Automático:**
 
-O deploy automático permite o sistema ser constantemente atualizado em um ambiente de produção, sem intervenção manual, através de uma série de etapas que automatizam o deploy desta nova versão. Essa abordagem garante que as atualizações sejam aplicadas com rapidez e consistência, reduzindo o tempo de entrega e o risco de erros manuais.
+O deploy automático permite o sistema ser constantemente atualizado em um ambiente de produção, sem intervenção manual, através de uma série de etapas que automatizam o deploy desta nova versão. Essa abordagem garante que as atualizações sejam aplicadas com rapidez e consistência, reduzindo o tempo de entrega e o risco de erros manuais. Fornecendo ao cliente a versão estável mais recente do produto em seu ambiente de produção.
 
 ## **Resumo do Processo**
 
-A cada nova versão estável da branch ‘develop’, o front-end e back-end criam uma nova imagem Docker do repositório/serviço e enviam para o Docker Hub. Após a atualização da imagem, uma instância EC2 da AWS será responsável por baixar a nova imagem e atualizar os containers.
+A cada nova versão estável da branch ‘main’, a interface e os serviços criam uma nova imagem Docker do repositório/serviço e enviam para o Docker Hub. Após a atualização da imagem, uma instância EC2 da AWS será responsável por baixar a nova imagem e atualizar os containers.
 
 ## **Etapas do Processo**
 
