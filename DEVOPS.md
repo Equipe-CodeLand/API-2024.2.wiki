@@ -211,7 +211,7 @@ A cada nova versão estável da branch ‘main’, a interface e os serviços cr
 
 ## **Etapas do Processo**
 
-O processo se inicia a cada commit na branch **develop**.
+O processo se inicia a cada commit na branch **main**.
 - **Checkout do Código**: Obter a versão mais recente do código.
 - **Instalar Dependências**: Instalar pacotes npm.
 - **Build da Aplicação**: Compilar o código e rodar testes.
